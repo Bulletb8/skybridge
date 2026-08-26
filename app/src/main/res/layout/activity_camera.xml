@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0a0e14"
+    android:padding="16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="SIYI A8 MINI"
+            android:textColor="#00ff41"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:fontFamily="monospace" />
+
+        <!-- Camera State -->
+        <TextView
+            android:id="@+id/txt_camera_state"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Pitch: 0.0° / Yaw: 0.0° / Roll: 0.0°\nZoom: 1x / Battery: 100%"
+            android:textColor="#8b949e"
+            android:fontFamily="monospace"
+            android:textSize="12sp"
+            android:background="#0d1117"
+            android:padding="10dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="12dp" />
+
+        <!-- Gimbal Pitch -->
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="PITCH (-90° to +30°)" android:textColor="#8b949e" android:textSize="10sp"
+            android:fontFamily="monospace" android:textStyle="bold" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:layout_marginBottom="12dp">
+            <SeekBar android:id="@+id/slider_pitch" android:layout_width="0dp"
+                android:layout_weight="1" android:layout_height="wrap_content" />
+            <TextView android:id="@+id/txt_pitch_val" android:layout_width="60dp"
+                android:layout_height="wrap_content" android:text="0.0°" android:textColor="#00ff41"
+                android:fontFamily="monospace" android:gravity="end" />
+        </LinearLayout>
+
+        <!-- Gimbal Yaw -->
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="YAW (-180° to +180°)" android:textColor="#8b949e" android:textSize="10sp"
+            android:fontFamily="monospace" android:textStyle="bold" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:layout_marginBottom="12dp">
+            <SeekBar android:id="@+id/slider_yaw" android:layout_width="0dp"
+                android:layout_weight="1" android:layout_height="wrap_content" />
+            <TextView android:id="@+id/txt_yaw_val" android:layout_width="60dp"
+                android:layout_height="wrap_content" android:text="0.0°" android:textColor="#00ff41"
+                android:fontFamily="monospace" android:gravity="end" />
+        </LinearLayout>
+
+        <!-- Zoom -->
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="ZOOM (1x to 30x)" android:textColor="#8b949e" android:textSize="10sp"
+            android:fontFamily="monospace" android:textStyle="bold" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:layout_marginBottom="12dp">
+            <SeekBar android:id="@+id/slider_zoom" android:layout_width="0dp"
+                android:layout_weight="1" android:layout_height="wrap_content" />
+            <TextView android:id="@+id/txt_zoom_val" android:layout_width="60dp"
+                android:layout_height="wrap_content" android:text="1x" android:textColor="#00ff41"
+                android:fontFamily="monospace" android:gravity="end" />
+        </LinearLayout>
+
+        <!-- Gimbal Buttons -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:layout_marginBottom="12dp">
+            <Button android:id="@+id/btn_center" android:layout_width="0dp"
+                android:layout_weight="1" android:layout_height="50dp" android:text="CENTER GIMBAL"
+                android:textColor="#00ff41" android:background="#161b22" android:fontFamily="monospace"
+                android:textSize="10sp" android:layout_marginEnd="3dp" />
+            <Button android:id="@+id/btn_calibrate" android:layout_width="0dp"
+                android:layout_weight="1" android:layout_height="50dp" android:text="CALIBRATE"
+                android:textColor="#ffaa00" android:background="#161b22" android:fontFamily="monospace"
+                android:textSize="10sp" />
+        </LinearLayout>
+
+        <!-- Camera Buttons -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:layout_marginBottom="12dp">
+            <Button android:id="@+id/btn_photo" android:layout_width="0dp"
+                android:layout_weight="1" android:layout_height="50dp" android:text="📷 PHOTO"
+                android:textColor="#00ff41" android:background="#161b22" android:fontFamily="monospace"
+                android:layout_marginEnd="3dp" />
+            <Button android:id="@+id/btn_video" android:layout_width="0dp"
+                android:layout_weight="1" android:layout_height="50dp" android:text="⏺ RECORD"
+                android:textColor="#ff4444" android:background="#161b22" android:fontFamily="monospace"
+                android:layout_marginEnd="3dp" />
+            <Button android:id="@+id/btn_switch_cam" android:layout_width="0dp"
+                android:layout_weight="1" android:layout_height="50dp" android:text="SWITCH TO IR"
+                android:textColor="#58a6ff" android:background="#161b22" android:fontFamily="monospace"
+                android:textSize="10sp" />
+        </LinearLayout>
+
+        <!-- Recording Status -->
+        <TextView android:id="@+id/txt_recording" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:text="○ IDLE" android:textColor="#8b949e"
+            android:fontFamily="monospace" android:textSize="14sp" android:layout_marginBottom="12dp" />
+
+        <!-- Thermal Palette -->
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="THERMAL PALETTE" android:textColor="#8b949e" android:textSize="10sp"
+            android:fontFamily="monospace" android:textStyle="bold" android:layout_marginBottom="4dp" />
+        <Spinner android:id="@+id/spin_palette" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:background="#0d1117"
+            android:layout_marginBottom="12dp" />
+
+        <!-- PIP Mode -->
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="PIP MODE (Picture-in-Picture)" android:textColor="#8b949e" android:textSize="10sp"
+            android:fontFamily="monospace" android:textStyle="bold" android:layout_marginBottom="4dp" />
+        <Spinner android:id="@+id/spin_pip" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:background="#0d1117" />
+
+    </LinearLayout>
+</ScrollView>

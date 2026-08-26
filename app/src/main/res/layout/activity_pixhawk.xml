@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0a0e14"
+    android:padding="16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="PIXHAWK 6C"
+            android:textColor="#00ff41"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:fontFamily="monospace" />
+
+        <!-- Attitude Display -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#161b22"
+            android:padding="16dp"
+            android:orientation="horizontal"
+            android:layout_marginTop="12dp"
+            android:layout_marginBottom="12dp">
+
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:orientation="vertical" android:gravity="center">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="ROLL" android:textColor="#8b949e" android:textSize="8sp" android:fontFamily="monospace" />
+                <TextView android:id="@+id/txt_roll" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:text="0.0°" android:textColor="#e6edf3"
+                    android:textSize="20sp" android:fontFamily="monospace" android:textStyle="bold" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:orientation="vertical" android:gravity="center">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="PITCH" android:textColor="#8b949e" android:textSize="8sp" android:fontFamily="monospace" />
+                <TextView android:id="@+id/txt_pitch" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:text="0.0°" android:textColor="#e6edf3"
+                    android:textSize="20sp" android:fontFamily="monospace" android:textStyle="bold" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:orientation="vertical" android:gravity="center">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="YAW" android:textColor="#8b949e" android:textSize="8sp" android:fontFamily="monospace" />
+                <TextView android:id="@+id/txt_yaw" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:text="0.0°" android:textColor="#e6edf3"
+                    android:textSize="20sp" android:fontFamily="monospace" android:textStyle="bold" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Mode + Armed -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="8dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="MODE: " android:textColor="#8b949e" android:fontFamily="monospace" android:textSize="14sp" />
+            <TextView android:id="@+id/txt_mode" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:text="---" android:textColor="#58a6ff"
+                android:fontFamily="monospace" android:textSize="14sp" android:textStyle="bold" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="   " />
+            <TextView android:id="@+id/txt_armed" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:text="○ DISARMED" android:textColor="#8b949e"
+                android:fontFamily="monospace" android:textSize="14sp" />
+        </LinearLayout>
+
+        <!-- Flight Data Grid -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:background="#0d1117" android:padding="12dp" android:orientation="vertical"
+            android:layout_marginBottom="12dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal">
+                <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                    android:text="ALT" android:textColor="#8b949e" android:fontFamily="monospace" android:textSize="10sp" />
+                <TextView android:id="@+id/txt_alt" android:layout_width="0dp" android:layout_weight="2"
+                    android:layout_height="wrap_content" android:text="---" android:textColor="#e6edf3"
+                    android:fontFamily="monospace" android:textSize="14sp" />
+                <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                    android:text="GS" android:textColor="#8b949e" android:fontFamily="monospace" android:textSize="10sp" />
+                <TextView android:id="@+id/txt_ground_speed" android:layout_width="0dp" android:layout_weight="2"
+                    android:layout_height="wrap_content" android:text="---" android:textColor="#e6edf3"
+                    android:fontFamily="monospace" android:textSize="14sp" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal">
+                <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                    android:text="BAT" android:textColor="#8b949e" android:fontFamily="monospace" android:textSize="10sp" />
+                <TextView android:id="@+id/txt_battery" android:layout_width="0dp" android:layout_weight="2"
+                    android:layout_height="wrap_content" android:text="---" android:textColor="#e6edf3"
+                    android:fontFamily="monospace" android:textSize="14sp" />
+                <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                    android:text="AS" android:textColor="#8b949e" android:fontFamily="monospace" android:textSize="10sp" />
+                <TextView android:id="@+id/txt_air_speed" android:layout_width="0dp" android:layout_weight="2"
+                    android:layout_height="wrap_content" android:text="---" android:textColor="#e6edf3"
+                    android:fontFamily="monospace" android:textSize="14sp" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal">
+                <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                    android:text="GPS" android:textColor="#8b949e" android:fontFamily="monospace" android:textSize="10sp" />
+                <TextView android:id="@+id/txt_gps" android:layout_width="0dp" android:layout_weight="2"
+                    android:layout_height="wrap_content" android:text="---" android:textColor="#e6edf3"
+                    android:fontFamily="monospace" android:textSize="14sp" />
+                <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                    android:text="CLIMB" android:textColor="#8b949e" android:fontFamily="monospace" android:textSize="10sp" />
+                <TextView android:id="@+id/txt_climb" android:layout_width="0dp" android:layout_weight="2"
+                    android:layout_height="wrap_content" android:text="---" android:textColor="#e6edf3"
+                    android:fontFamily="monospace" android:textSize="14sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Status Text -->
+        <TextView android:id="@+id/txt_status_text" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="" android:textColor="#ffaa00"
+            android:fontFamily="monospace" android:textSize="12sp" android:background="#0d1117"
+            android:padding="8dp" android:layout_marginBottom="12dp" android:minLines="2" />
+
+        <!-- Stream Rate Presets -->
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="STREAM RATE PRESET" android:textColor="#8b949e" android:textSize="10sp"
+            android:fontFamily="monospace" android:textStyle="bold" android:layout_marginBottom="4dp" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:layout_marginBottom="12dp">
+            <Spinner android:id="@+id/spin_stream_preset" android:layout_width="0dp"
+                android:layout_weight="2" android:layout_height="wrap_content"
+                android:background="#0d1117" />
+            <Button android:id="@+id/btn_apply_preset" android:layout_width="0dp"
+                android:layout_weight="1" android:layout_height="wrap_content"
+                android:text="APPLY" android:textColor="#00ff41" android:background="#161b22"
+                android:fontFamily="monospace" android:layout_marginStart="8dp" />
+        </LinearLayout>
+
+        <!-- Arm/Disarm -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:layout_marginBottom="12dp">
+            <Button android:id="@+id/btn_arm" android:layout_width="0dp" android:layout_weight="1"
+                android:layout_height="50dp" android:text="ARM" android:textColor="#ffffff"
+                android:background="#ff4444" android:fontFamily="monospace" android:layout_marginEnd="4dp" />
+            <Button android:id="@+id/btn_disarm" android:layout_width="0dp" android:layout_weight="1"
+                android:layout_height="50dp" android:text="DISARM" android:textColor="#e6edf3"
+                android:background="#161b22" android:fontFamily="monospace" />
+        </LinearLayout>
+
+        <!-- Flight Mode Quick Switch -->
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="FLIGHT MODE" android:textColor="#8b949e" android:textSize="10sp"
+            android:fontFamily="monospace" android:textStyle="bold" android:layout_marginBottom="4dp" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:layout_marginBottom="6dp">
+            <Button android:id="@+id/btn_manual" android:layout_width="0dp" android:layout_weight="1"
+                android:layout_height="50dp" android:text="MANUAL" android:textColor="#00ff41"
+                android:background="#161b22" android:fontFamily="monospace" android:textSize="10sp"
+                android:layout_marginEnd="3dp" />
+            <Button android:id="@+id/btn_auto" android:layout_width="0dp" android:layout_weight="1"
+                android:layout_height="50dp" android:text="AUTO" android:textColor="#00ff41"
+                android:background="#161b22" android:fontFamily="monospace" android:textSize="10sp"
+                android:layout_marginEnd="3dp" />
+            <Button android:id="@+id/btn_loiter" android:layout_width="0dp" android:layout_weight="1"
+                android:layout_height="50dp" android:text="LOITER" android:textColor="#00ff41"
+                android:background="#161b22" android:fontFamily="monospace" android:textSize="10sp" />
+        </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <Button android:id="@+id/btn_rtl" android:layout_width="0dp" android:layout_weight="1"
+                android:layout_height="50dp" android:text="RTL" android:textColor="#ffaa00"
+                android:background="#161b22" android:fontFamily="monospace" android:textSize="10sp"
+                android:layout_marginEnd="3dp" />
+            <Button android:id="@+id/btn_guided" android:layout_width="0dp" android:layout_weight="1"
+                android:layout_height="50dp" android:text="GUIDED" android:textColor="#58a6ff"
+                android:background="#161b22" android:fontFamily="monospace" android:textSize="10sp" />
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>

@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="#0a0e14" android:padding="16dp">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="PC BRIDGE" android:textColor="#00ff41" android:textSize="24sp"
+            android:textStyle="bold" android:fontFamily="monospace" />
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Forward telemetry + camera data to your PC"
+            android:textColor="#8b949e" android:textSize="12sp" android:fontFamily="monospace"
+            android:layout_marginBottom="16dp" />
+
+        <!-- Mode -->
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="BRIDGE MODE" android:textColor="#8b949e" android:textSize="10sp"
+            android:fontFamily="monospace" android:textStyle="bold" android:layout_marginBottom="4dp" />
+        <Spinner android:id="@+id/spin_mode" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:background="#0d1117"
+            android:layout_marginBottom="12dp" />
+
+        <!-- PC IP -->
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="PC IP ADDRESS (for UDP)" android:textColor="#8b949e" android:textSize="10sp"
+            android:fontFamily="monospace" android:textStyle="bold" android:layout_marginBottom="4dp" />
+        <EditText android:id="@+id/edt_pc_ip" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:background="#0d1117"
+            android:textColor="#e6edf3" android:fontFamily="monospace" android:hint="192.168.1.100"
+            android:textColorHint="#3d4450" android:padding="10dp" android:layout_marginBottom="12dp" />
+
+        <!-- Port Configuration -->
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="PORT CONFIGURATION" android:textColor="#8b949e" android:textSize="10sp"
+            android:fontFamily="monospace" android:textStyle="bold" android:layout_marginBottom="4dp" />
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:layout_marginBottom="6dp">
+            <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                android:text="MAVLink:" android:textColor="#8b949e" android:fontFamily="monospace" android:textSize="12sp" />
+            <EditText android:id="@+id/edt_mavlink_port" android:layout_width="0dp"
+                android:layout_weight="1" android:layout_height="wrap_content" android:background="#0d1117"
+                android:textColor="#00ff41" android:fontFamily="monospace" android:inputType="number"
+                android:padding="6dp" android:hint="14550" android:textColorHint="#3d4450" />
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:layout_marginBottom="6dp">
+            <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                android:text="Camera:" android:textColor="#8b949e" android:fontFamily="monospace" android:textSize="12sp" />
+            <EditText android:id="@+id/edt_camera_port" android:layout_width="0dp"
+                android:layout_weight="1" android:layout_height="wrap_content" android:background="#0d1117"
+                android:textColor="#00ff41" android:fontFamily="monospace" android:inputType="number"
+                android:padding="6dp" android:hint="14551" android:textColorHint="#3d4450" />
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:layout_marginBottom="12dp">
+            <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                android:text="TCP (MP):" android:textColor="#8b949e" android:fontFamily="monospace" android:textSize="12sp" />
+            <EditText android:id="@+id/edt_tcp_port" android:layout_width="0dp"
+                android:layout_weight="1" android:layout_height="wrap_content" android:background="#0d1117"
+                android:textColor="#00ff41" android:fontFamily="monospace" android:inputType="number"
+                android:padding="6dp" android:hint="5760" android:textColorHint="#3d4450" />
+        </LinearLayout>
+
+        <!-- Stream Filters -->
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="STREAM FILTERS" android:textColor="#8b949e" android:textSize="10sp"
+            android:fontFamily="monospace" android:textStyle="bold" android:layout_marginBottom="4dp" />
+        <CheckBox android:id="@+id/chk_filter_mavlink" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="Forward MAVLink (Pixhawk telemetry)"
+            android:checked="true" android:textColor="#e6edf3" android:buttonTint="#00ff41" />
+        <CheckBox android:id="@+id/chk_filter_camera" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="Forward SIYI camera data"
+            android:checked="true" android:textColor="#e6edf3" android:buttonTint="#00ff41" />
+        <CheckBox android:id="@+id/chk_filter_raw" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="Forward raw serial (debug)"
+            android:checked="false" android:textColor="#e6edf3" android:buttonTint="#00ff41"
+            android:layout_marginBottom="12dp" />
+
+        <!-- Start/Stop -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:layout_marginBottom="12dp">
+            <Button android:id="@+id/btn_start_bridge" android:layout_width="0dp"
+                android:layout_weight="1" android:layout_height="50dp" android:text="START BRIDGE"
+                android:textColor="#00ff41" android:background="#161b22" android:fontFamily="monospace"
+                android:layout_marginEnd="3dp" />
+            <Button android:id="@+id/btn_stop_bridge" android:layout_width="0dp"
+                android:layout_weight="1" android:layout_height="50dp" android:text="STOP"
+                android:textColor="#ff4444" android:background="#161b22" android:fontFamily="monospace" />
+        </LinearLayout>
+
+        <!-- Status -->
+        <TextView android:id="@+id/txt_bridge_status" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="○ BRIDGE OFFLINE"
+            android:textColor="#8b949e" android:fontFamily="monospace" android:textSize="14sp"
+            android:background="#0d1117" android:padding="10dp" />
+
+        <!-- Help -->
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="To connect:\n1. Set PC IP or enable WiFi hotspot on H12 Pro\n2. Start bridge\n3. On PC: QGroundControl → UDP port 14550\n   or Mission Planner → TCP port 5760"
+            android:textColor="#8b949e" android:fontFamily="monospace" android:textSize="10sp"
+            android:background="#0d1117" android:padding="10dp" android:layout_marginTop="12dp" />
+
+    </LinearLayout>
+</ScrollView>

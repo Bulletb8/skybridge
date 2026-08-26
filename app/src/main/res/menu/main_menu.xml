@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/action_channel_config" android:title="Channels" />
+    <item android:id="@+id/action_pixhawk" android:title="Pixhawk" />
+    <item android:id="@+id/action_camera" android:title="Camera" />
+    <item android:id="@+id/action_bridge" android:title="PC Bridge" />
+</menu>

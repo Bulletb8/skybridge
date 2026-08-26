@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="#0a0e14" android:orientation="vertical" android:padding="16dp">
+
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="CHANNEL CONFIG" android:textColor="#00ff41" android:textSize="24sp"
+        android:textStyle="bold" android:fontFamily="monospace" />
+
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="12 channels — Min/Mid/Max/Reverse/OOC"
+        android:textColor="#8b949e" android:textSize="12sp" android:fontFamily="monospace"
+        android:layout_marginBottom="8dp" />
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:layout_marginBottom="8dp">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="PROFILE: " android:textColor="#8b949e" android:fontFamily="monospace" android:textSize="10sp" />
+        <Spinner android:id="@+id/spin_profile" android:layout_width="0dp"
+            android:layout_weight="1" android:layout_height="wrap_content" android:background="#0d1117" />
+    </LinearLayout>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recycler_channels"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:layout_marginTop="8dp">
+        <Button android:id="@+id/btn_reset_config" android:layout_width="0dp"
+            android:layout_weight="1" android:layout_height="50dp" android:text="RESET"
+            android:textColor="#ffaa00" android:background="#161b22" android:fontFamily="monospace"
+            android:layout_marginEnd="3dp" />
+        <Button android:id="@+id/btn_save_config" android:layout_width="0dp"
+            android:layout_weight="1" android:layout_height="50dp" android:text="SAVE TO CONTROLLER"
+            android:textColor="#00ff41" android:background="#161b22" android:fontFamily="monospace"
+            android:textSize="10sp" />
+    </LinearLayout>
+</LinearLayout>

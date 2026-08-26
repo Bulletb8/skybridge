@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0a0e14"
+    android:padding="16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- Header -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="SkyBridge"
+            android:textColor="#00ff41"
+            android:textSize="28sp"
+            android:textStyle="bold"
+            android:fontFamily="monospace" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Omega-Stratagem — H12 Pro Controller Bridge"
+            android:textColor="#8b949e"
+            android:textSize="12sp"
+            android:fontFamily="monospace"
+            android:layout_marginBottom="16dp" />
+
+        <!-- Connection Status Cards -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="12dp">
+
+            <!-- Controller -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="#0d1117"
+                android:padding="12dp"
+                android:layout_marginEnd="4dp"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="CONTROLLER"
+                    android:textColor="#8b949e"
+                    android:textSize="10sp"
+                    android:fontFamily="monospace"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/txt_controller_status"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="○ DISCONNECTED"
+                    android:textColor="#8b949e"
+                    android:textSize="14sp"
+                    android:fontFamily="monospace" />
+            </LinearLayout>
+
+            <!-- Pixhawk -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="#0d1117"
+                android:padding="12dp"
+                android:layout_marginEnd="4dp"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="PIXHAWK 6C"
+                    android:textColor="#8b949e"
+                    android:textSize="10sp"
+                    android:fontFamily="monospace"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/txt_pixhawk_status"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="○ DISCONNECTED"
+                    android:textColor="#8b949e"
+                    android:textSize="14sp"
+                    android:fontFamily="monospace" />
+            </LinearLayout>
+
+            <!-- Camera -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="#0d1117"
+                android:padding="12dp"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="SIYI A8 MINI"
+                    android:textColor="#8b949e"
+                    android:textSize="10sp"
+                    android:fontFamily="monospace"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/txt_camera_status"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="○ DISCONNECTED"
+                    android:textColor="#8b949e"
+                    android:textSize="14sp"
+                    android:fontFamily="monospace" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Flight Data Strip -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#161b22"
+            android:padding="12dp"
+            android:orientation="horizontal"
+            android:layout_marginBottom="16dp">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="MODE" android:textColor="#8b949e" android:textSize="8sp" android:fontFamily="monospace" />
+                <TextView android:id="@+id/txt_flight_mode" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:text="---" android:textColor="#e6edf3"
+                    android:textSize="16sp" android:fontFamily="monospace" android:textStyle="bold" />
+            </LinearLayout>
+
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:orientation="vertical">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="BATTERY" android:textColor="#8b949e" android:textSize="8sp" android:fontFamily="monospace" />
+                <TextView android:id="@+id/txt_battery" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:text="---" android:textColor="#e6edf3"
+                    android:textSize="16sp" android:fontFamily="monospace" android:textStyle="bold" />
+            </LinearLayout>
+
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:orientation="vertical">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="ALT" android:textColor="#8b949e" android:textSize="8sp" android:fontFamily="monospace" />
+                <TextView android:id="@+id/txt_altitude" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:text="---" android:textColor="#e6edf3"
+                    android:textSize="16sp" android:fontFamily="monospace" android:textStyle="bold" />
+            </LinearLayout>
+
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:orientation="vertical">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="GPS" android:textColor="#8b949e" android:textSize="8sp" android:fontFamily="monospace" />
+                <TextView android:id="@+id/txt_gps_fix" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:text="---" android:textColor="#e6edf3"
+                    android:textSize="16sp" android:fontFamily="monospace" android:textStyle="bold" />
+            </LinearLayout>
+
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:orientation="vertical">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="ZOOM" android:textColor="#8b949e" android:textSize="8sp" android:fontFamily="monospace" />
+                <TextView android:id="@+id/txt_zoom" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:text="---" android:textColor="#e6edf3"
+                    android:textSize="16sp" android:fontFamily="monospace" android:textStyle="bold" />
+            </LinearLayout>
+
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:orientation="vertical">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="VIDEO" android:textColor="#8b949e" android:textSize="8sp" android:fontFamily="monospace" />
+                <TextView android:id="@+id/txt_recording" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:text="---" android:textColor="#e6edf3"
+                    android:textSize="16sp" android:fontFamily="monospace" android:textStyle="bold" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Navigation Buttons -->
+        <Button
+            android:id="@+id/btn_channel_config"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:text="Channel Configuration"
+            android:textColor="#00ff41"
+            android:background="#161b22"
+            android:fontFamily="monospace"
+            android:layout_marginBottom="6dp" />
+
+        <Button
+            android:id="@+id/btn_pixhawk"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:text="Pixhawk 6C Control"
+            android:textColor="#00ff41"
+            android:background="#161b22"
+            android:fontFamily="monospace"
+            android:layout_marginBottom="6dp" />
+
+        <Button
+            android:id="@+id/btn_camera"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:text="SIYI A8 Mini Camera"
+            android:textColor="#00ff41"
+            android:background="#161b22"
+            android:fontFamily="monospace"
+            android:layout_marginBottom="6dp" />
+
+        <Button
+            android:id="@+id/btn_bridge"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:text="PC Bridge"
+            android:textColor="#00ff41"
+            android:background="#161b22"
+            android:fontFamily="monospace" />
+
+    </LinearLayout>
+</ScrollView>
